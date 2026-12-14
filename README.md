@@ -1,6 +1,8 @@
 # Quick EdiTS
 
-Launch quick-edi-ts.exe in the dist folder on Windows x64. Keep ffmpeg.exe and ffprobe.exe beside it.
+On Windows x64, run the Quick EdiTS setup executable in `dist` and open Quick EdiTS from the Start menu. Setup installs for the current user under `%LOCALAPPDATA%\Programs\Quick EdiTS`. To uninstall, use Windows Settings → Apps → Installed apps.
+
+For portable use, launch `dist\quick-edi-ts.exe`. Keep `ffmpeg.exe` and `ffprobe.exe` beside it.
 
 1. Open a completed MPEG-2 transport or program stream.
 2. Drag the timeline to preview a still frame. Use Set start and Set end, or type HH:MM:SS.mmm, MM:SS.mmm or seconds. Go seeks to a typed time.
@@ -38,6 +40,20 @@ Keep enough free space for the entire output. FFmpeg writes a temporary file bes
 Choose Cancel export and confirm to stop encoding or verification, discard the partial output and keep editing. Decline to continue exporting. Closing the editor during an export also asks for confirmation and discards the edit selections if you exit. Once final saving begins, cancellation is disabled.
 
 ## Build and test
+
+### Windows installer
+
+Install stable Rust for Windows x64 (MSVC) and [NSIS 3](https://nsis.sourceforge.io/Download). Download the [Gyan FFmpeg release essentials ZIP](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) and run this in PowerShell from the repository root.
+
+```powershell
+.\build.ps1 -FFmpegZip "$HOME\Downloads\ffmpeg-release-essentials.zip"
+```
+
+The script builds the locked Cargo release, refreshes the portable files in `dist`, and creates `dist\Quick-EdiTS-<version>-x64-Setup.exe` using the Cargo package version. The installer includes both FFmpeg tools and their license and build notes. Close the editor before reinstalling or uninstalling.
+
+Omit `-FFmpegZip` to use `.tools\ffmpeg.zip`. If NSIS is outside the default installation folder and PATH, pass `-MakeNSIS` with the path to `makensis.exe`.
+
+### Application only
 
 With stable Rust and Cargo, run cargo build --release. Install FFmpeg 8 or newer with libx264 and ffprobe on PATH or beside the executable. The Windows bundle uses the Gyan FFmpeg essentials build. See the included FFmpeg license and build notes in dist.
 
